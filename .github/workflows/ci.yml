@@ -1,0 +1,26 @@
+name: STM32F446RE FreeRTOS Pump Controller CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install native and ARM toolchains
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc make gcc-arm-none-eabi binutils-arm-none-eabi libnewlib-arm-none-eabi
+
+      - name: Run host C99 safety & RTOS edge-case unit tests
+        run: make test
+
+      - name: Cross-compile STM32F446RE ARM Cortex-M4F firmware
+        run: make all
