@@ -1,0 +1,22 @@
+# Build artifacts
+build/
+*.o
+*.d
+*.lst
+*.map
+*.elf
+*.hex
+*.bin
+test_pump_protection
+test_pump_protection.exe
+
+# IDE / OS clutter
+.vscode/
+.settings/
+.cproject
+.project
+Debug/
+Release/
+*.swp
+.DS_Store
+Thumbs.db
